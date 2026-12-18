@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusHub | College Management</title>
+  <style>
+    :root {
+      --navy: #172554;
+      --blue: #3156d3;
+      --pale: #f4f6fb;
+      --muted: #788198;
+      --line: #e8ebf2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; color: #202945; background: var(--pale); }
+    .layout { min-height: 100vh; display: flex; }
+    aside { width: 235px; padding: 26px 16px; background: var(--navy); color: white; }
+    .brand { font-size: 21px; font-weight: 700; margin: 0 10px 38px; }
+    .brand span { color: #9fb3ff; }
+    .nav-label { margin: 25px 10px 10px; color: #aab4d1; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+    nav a { display: block; padding: 12px 13px; margin: 4px 0; border-radius: 8px; color: #d7def3; text-decoration: none; font-size: 14px; }
+    nav a:hover, nav a.active { background: #2d3f79; color: white; }
+    main { flex: 1; min-width: 0; padding: 28px 34px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
+    h1 { margin: 0; font-size: 25px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-top: 7px; }
+    .header-right { display: flex; align-items: center; gap: 14px; }
+    .search { padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; width: 220px; background: white; }
+    .avatar { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #dfe6ff; color: var(--blue); font-weight: bold; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+    .card, .panel { background: white; border: 1px solid var(--line); border-radius: 12px; }
+    .card { padding: 20px; }
+    .card-label { color: var(--muted); font-size: 13px; }
+    .card-value { margin: 12px 0 6px; font-size: 27px; font-weight: 700; }
+    .trend { color: #21865b; font-size: 12px; }
+    .content { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr); gap: 20px; }
+    .panel { padding: 20px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 17px; }
+    h2 { font-size: 17px; margin: 0; }
+    button { border: 0; border-radius: 7px; background: var(--blue); color: white; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #2444b2; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { color: var(--muted); font-size: 12px; font-weight: 600; padding: 11px 8px; border-bottom: 1px solid var(--line); }
+    td { padding: 14px 8px; border-bottom: 1px solid #f0f1f5; font-size: 13px; }
+    .status { padding: 5px 9px; border-radius: 20px; background: #e8f7ef; color: #21865b; font-size: 11px; }
+    .event { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .event:last-child { border-bottom: 0; }
+    .event strong { display: block; font-size: 14px; margin-bottom: 6px; }
+    .event small { color: var(--muted); }
+    #empty { display: none; padding: 20px; text-align: center; color: var(--muted); }
+    @media (max-width: 900px) {
+      aside { width: 190px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .content { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      aside { width: 65px; padding: 20px 8px; }
+      .brand { font-size: 0; margin: 4px 8px 30px; }
+      .brand span { font-size: 19px; }
+      .nav-label { display: none; }
+      nav a { overflow: hidden; white-space: nowrap; padding: 12px; font-size: 0; }
+      nav a::first-letter { font-size: 16px; }
+      main { padding: 20px 14px; }
+      header { align-items: flex-start; }
+      .search { width: 140px; }
+      .stats { gap: 10px; }
+      .card { padding: 14px; }
+      .card-value { font-size: 22px; }
+      .table-wrap { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">Campus<span>Hub</span></div>
+      <nav>
+        <div class="nav-label">Main menu</div>
+        <a class="active" href="#">▦ &nbsp; Dashboard</a>
+        <a href="#">♙ &nbsp; Students</a>
+        <a href="#">▤ &nbsp; Courses</a>
+        <a href="#">♧ &nbsp; Faculty</a>
+        <a href="#">▣ &nbsp; Attendance</a>
+        <a href="#">＄ &nbsp; Fees</a>
+        <div class="nav-label">Management</div>
+        <a href="#">⚙ &nbsp; Settings</a>
+      </nav>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <h1>Dashboard</h1>
+          <div class="subtitle">Welcome back! Here's what's happening at your college.</div>
+        </div>
+        <div class="header-right">
+          <input class="search" id="search" type="search" placeholder="Search students...">
+          <div class="avatar" title="Administrator">AD</div>
+        </div>
+      </header>
+      <section class="stats">
+        <div class="card"><div class="card-label">Total Students</div><div class="card-value" id="student-count">2,450</div><div class="trend">↑ 8% this semester</div></div>
+        <div class="card"><div class="card-label">Faculty Members</div><div class="card-value">138</div><div class="trend">↑ 3 new this month</div></div>
+        <div class="card"><div class="card-label">Active Courses</div><div class="card-value">64</div><div class="trend">Across 8 departments</div></div>
+        <div class="card"><div class="card-label">Attendance Today</div><div class="card-value">92%</div><div class="trend">↑ 2% from yesterday</div></div>
+      </section>
+      <section class="content">
+        <div class="panel">
+          <div class="panel-heading"><h2>Recent Students</h2><button id="add-student">+ Add Student</button></div>
+          <div class="table-wrap">
+            <table id="student-table">
+              <thead><tr><th>STUDENT</th><th>COURSE</th><th>YEAR</th><th>STATUS</th></tr></thead>
+              <tbody>
+                <tr><td>Ayesha Khan</td><td>Computer Science</td><td>Year 2</td><td><span class="status">Active</span></td></tr>
+                <tr><td>Hamza Ali</td><td>Business Admin</td><td>Year 1</td><td><span class="status">Active</span></td></tr>
+                <tr><td>Sara Ahmed</td><td>Engineering</td><td>Year 3</td><td><span class="status">Active</span></td></tr>
+                <tr><td>Usman Raza</td><td>Computer Science</td><td>Year 4</td><td><span class="status">Active</span></td></tr>
+              </tbody>
+            </table>
+            <div id="empty">No students found.</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><h2>Upcoming Events</h2></div>
+          <div class="event"><strong>Final Exams Begin</strong><small>📅 &nbsp; June 10, 2025</small></div>
+          <div class="event"><strong>Faculty Meeting</strong><small>📅 &nbsp; June 14, 2025</small></div>
+          <div class="event"><strong>Annual Sports Day</strong><small>📅 &nbsp; June 20, 2025</small></div>
+          <div class="event"><strong>Fee Payment Deadline</strong><small>📅 &nbsp; June 25, 2025</small></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const search = document.getElementById('search');
+    const rows = document.querySelectorAll('#student-table tbody tr');
+    search.addEventListener('input', () => {
+      let visible = 0;
+      rows.forEach(row => {
+        const match = row.textContent.toLowerCase().includes(search.value.toLowerCase());
+        row.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      document.getElementById('empty').style.display = visible ? 'none' : 'block';
+    });
+    document.getElementById('add-student').addEventListener('click', () => {
+      const name = prompt('Enter the student name:');
+      if (!name || !name.trim()) return;
+      const row = document.querySelector('#student-table tbody').insertRow();
+      row.innerHTML = `<td></td><td>Not assigned</td><td>Year 1</td><td><span class="status">Active</span></td>`;
+      row.cells[0].textContent = name.trim();
+      document.getElementById('student-count').textContent =
+        (Number(document.getElementById('student-count').textContent.replace(',', '')) + 1).toLocaleString();
+    });
+  </script>
+</body>
+</html>
