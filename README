@@ -1,0 +1,5 @@
+# CampusHub College Management System
+
+A simple, responsive college management dashboard built with HTML, CSS, and JavaScript in a single `index.html` file. It displays student, faculty, course, and attendance summaries, lists recent students and upcoming events, and supports searching and adding students.
+
+Open `index.html` in a web browser to use the dashboard.
